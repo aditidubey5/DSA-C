@@ -4,32 +4,21 @@
 struct node
 {
 	int id;
-	int age;
+	int quant;
+	int price;
+	int total;
 	struct node *next;
 };
 struct node *head;
 
-void dis()
-{
-	struct node *temp = head;
-	if(head==NULL){
-		printf("Waiting list is empty\n");
-		return;
-	}
-	printf("\nPatient ID\tAge\n");
-	while(temp!=NULL){
-		printf("%d\t\t%d\n", temp->id, temp->age);
-		temp = temp->next;
-	}
-
-}
-
-int insert(int id, int age)
+void insert(int id, int quant, int price)
 {
 	struct node *t, *temp;
 	t = (struct node *)malloc(sizeof(struct node));
 	t->id = id;
-	t->age = age;
+	t->quant = quant;
+	t->price = price;
+	t->total = quant*price;
 	t->next = NULL;
 	if(head==NULL)
 		head = t;
@@ -41,35 +30,19 @@ int insert(int id, int age)
 	}
 }
 
+void dis(struct node *temp)
+{
+	printf("ID\tQty\tPrice\tTotal\n");
+	while(temp!=NULL){
+		printf("%d\t%d\t%d\t%d\n", temp->id, temp->quant, temp->price, temp->total);
+		temp = temp->next;
+	}
+	printf("\n");
+}
+
 int main()
 {
-	int ch, id, age;
-	while(1){
-		printf("1. Add patients\n");
-		printf("2. Display\n");
-		printf("3. Exit\n");
-
-		printf("Enter choice: ");
-		scanf("%d", &ch);
-
-		switch(ch)
-		{
-		case 1:
-			printf("Enter patient id: ");
-			scanf("%d", &id);
-			printf("Enter patient age: ");
-			scanf("%d", &age);
-			insert(id, age);
-			break;
-		case 2:
-			printf("Waiting list: \n");
-			dis();
-			break;
-		case 3:
-			exit(0);
-		default:
-			printf("Invalid choice\n");
-		}
-	}
-	return 0;
+	insert(101, 2, 150);
+	insert(102, 3, 200);
+	dis(head);
 }
